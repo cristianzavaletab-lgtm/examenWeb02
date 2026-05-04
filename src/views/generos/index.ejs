@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Géneros</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Listado de Géneros</h1>
+
+  <div class="acciones">
+    <a class="btn" href="/generos/crear">Nuevo Género</a>
+    <a class="btn secondary" href="/">Inicio</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre del género</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% generos.forEach(genero => { %>
+        <tr>
+          <td><%= genero.id_genero %></td>
+          <td><%= genero.nombre %></td>
+          <td>
+            <a class="btn edit" href="/generos/editar/<%= genero.id_genero %>">
+              Editar
+            </a>
+
+            <form action="/generos/eliminar/<%= genero.id_genero %>" method="POST" class="inline">
+              <button 
+                class="btn delete" 
+                type="submit"
+                onclick="return confirm('¿Deseas eliminar este género?')">
+                Eliminar
+              </button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Género</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Editar Género</h1>
+
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+
+  <form action="/generos/editar/<%= genero.id_genero %>" method="POST">
+    <label>Nombre del género</label>
+    <input type="text" name="nombre" value="<%= genero.nombre %>">
+
+    <button class="btn" type="submit">Actualizar</button>
+    <a class="btn secondary" href="/generos">Cancelar</a>
+  </form>
+</div>
+
+</body>
+</html>

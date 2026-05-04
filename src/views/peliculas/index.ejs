@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Películas</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Listado de Películas</h1>
+
+  <div class="acciones">
+    <a class="btn" href="/peliculas/crear">Nueva Película</a>
+    <a class="btn secondary" href="/">Inicio</a>
+  </div>
+
+  <div class="cards">
+    <% peliculas.forEach(pelicula => { %>
+      <div class="card">
+        <% if (pelicula.caratula) { %>
+          <img src="<%= pelicula.caratula %>" alt="Carátula">
+        <% } else { %>
+          <div class="no-image">Sin imagen</div>
+        <% } %>
+
+        <h3><%= pelicula.titulo %></h3>
+        <p><strong>Año:</strong> <%= pelicula.anio %></p>
+        <p><strong>Género:</strong> <%= pelicula.generos ? pelicula.generos.nombre : 'Sin género' %></p>
+
+        <a class="btn edit" href="/peliculas/editar/<%= pelicula.id_pelicula %>">
+          Editar
+        </a>
+
+        <form action="/peliculas/eliminar/<%= pelicula.id_pelicula %>" method="POST">
+          <button 
+            class="btn delete" 
+            type="submit"
+            onclick="return confirm('¿Deseas eliminar esta película?')">
+            Eliminar
+          </button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+</body>
+</html>
